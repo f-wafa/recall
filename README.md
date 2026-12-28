@@ -1,3 +1,5 @@
+![Built with AI assistance](https://img.shields.io/badge/%F0%9F%A4%96-Built%20with%20AI%20assistance-121214?style=flat-square&labelColor=f0a03c)
+
 # Recall
 
 **Materi ujian, satu checklist.** Recall mengubah kisi-kisi, handout, slide, dan PDF dari guru menjadi satu checklist belajar yang bisa dicentang, dikuis, diekspor, dan dicetak — sepenuhnya di peramban, tanpa unggah, akun, server, OCR, atau AI.
