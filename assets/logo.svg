@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Recall">
+  <rect x="3" y="1" width="54" height="50" rx="15" fill="#e34432"/>
+  <path d="M38 1h4a15 15 0 0 1 15 15v4H38z" fill="#ffffff" fill-opacity=".16"/>
+  <path d="M19.5 26.8l8.3 8.4L44.5 18" fill="none" stroke="#ffffff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="15" y="55" width="30" height="6" rx="3" fill="#ffb399"/>
+</svg>

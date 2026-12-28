@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="id" data-theme="light" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cara kerja - Recall</title>
+  <meta name="description" content="Cara kerja Recall: dari berkas kisi-kisi, handout, slide, dan PDF menjadi satu checklist belajar yang bisa dicentang, dikuis, dan diekspor, semuanya di perangkatmu.">
+  <meta name="theme-color" content="#fefdfc">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/inter-tight-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/how-it-works.css">
+  <script>
+    (function () {
+      var theme = 'light';
+      try {
+        var saved = localStorage.getItem('recall:theme');
+        if (saved === 'dark' || saved === 'light') theme = saved;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+      } catch (error) { /* storage can be blocked; the light theme still works */ }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Lewati ke konten</a>
+
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.3 4.3L19 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M4 9h16M4 14.5h16M10 9v11.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18M9.5 12.5h5M9.5 16h5"/></symbol>
+  <symbol id="i-slide" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11.5" rx="2"/><path d="M12 16.5V20m-3.5 0h7"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18"/><path d="M9.5 15.5c1.6-.6 2.2-3.4 1.5-4.4-.9-.8-1.6 3.1-.4 4.7 1 1.3 2.9.8 3.9.2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0-5.5-5.5M19 12l-5.5 5.5"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m0 0-5.5 5.5M12 5l5.5 5.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 18.5h14"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="6.5" rx="1"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.5 4.5l1.4 1.4M18.1 18.1l1.4 1.4M2.5 12h2M19.5 12h2M4.5 19.5l1.4-1.4M18.1 5.9l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.3A8.2 8.2 0 0 1 9.7 4 8.4 8.4 0 1 0 20 14.3Z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18l-1.8-5.4-5.7-1.8L10.2 9z"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 4 3 19.5h18z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5m7-10 5 5-5 5M13.5 4.5l-3 15"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../" aria-label="Recall - kembali ke Berkas">
+      <img class="brand-mark" src="../assets/logo.svg" width="38" height="38" alt="">
+      <span class="brand-name">Recall</span>
+    </a>
+    <span class="brand-divider" aria-hidden="true"></span>
+    <p class="tagline">Cara kerja Recall</p>
+    <div class="top-actions">
+      <span class="privacy" title="Semua berkas diproses di perangkatmu">
+        <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+        <span>Di perangkatmu</span>
+      </span>
+      <button class="icon-btn theme-toggle" id="themeBtn" type="button" aria-label="Aktifkan tema gelap" aria-pressed="false">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap how-wrap">
+    <p class="how-back">
+      <a class="text-link" href="../"><svg class="icon how-back-icon" aria-hidden="true"><use href="#i-arrow"/></svg>Kembali ke Recall</a>
+    </p>
+
+    <section class="how-hero" aria-labelledby="how-title">
+      <div>
+        <h1 class="how-title" id="how-title">Dari tumpukan berkas ke satu checklist belajar.</h1>
+        <p class="how-lead">Recall membaca kisi-kisi, handout, slide, dan PDF langsung di perangkatmu, lalu merapikannya menjadi butir belajar yang bisa dicentang, dikuis, dan diekspor. Tidak ada yang diunggah ke server.</p>
+        <div class="how-cta">
+          <a class="btn btn-primary" href="../"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>Mulai dari berkasmu</a>
+          <span class="how-cta-note">Tanpa akun · tanpa unggah</span>
+        </div>
+        <div class="format-row" role="list" aria-label="Format yang didukung">
+          <span class="format-tile f1" role="listitem"><svg class="icon" aria-hidden="true"><use href="#i-sheet"/></svg>Kisi-kisi · XLSX</span>
+          <span class="format-tile f2" role="listitem"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Handout · DOCX</span>
+          <span class="format-tile f3" role="listitem"><svg class="icon" aria-hidden="true"><use href="#i-slide"/></svg>Slide · PPTX</span>
+          <span class="format-tile f4" role="listitem"><svg class="icon" aria-hidden="true"><use href="#i-pdf"/></svg>PDF</span>
+        </div>
+      </div>
+
+      <aside class="how-flow" aria-label="Ringkasan empat tahap Recall">
+        <div class="how-flow-head">
+          <span class="board-pill"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Diproses di perangkat</span>
+        </div>
+        <ol class="how-flow-list">
+          <li class="how-flow-item">
+            <span class="how-flow-num" aria-hidden="true">1</span>
+            <span><strong>Berkas</strong><span class="how-flow-sub">Kisi-kisi, handout, slide, PDF</span></span>
+          </li>
+          <li class="how-flow-item">
+            <span class="how-flow-num" aria-hidden="true">2</span>
+            <span><strong>Petakan</strong><span class="how-flow-sub">Periksa kolom dan blok teks</span></span>
+          </li>
+          <li class="how-flow-item">
+            <span class="how-flow-num" aria-hidden="true">3</span>
+            <span><strong>Belajar</strong><span class="how-flow-sub">Centang butir yang sudah paham</span></span>
+          </li>
+          <li class="how-flow-item">
+            <span class="how-flow-num" aria-hidden="true">4</span>
+            <span><strong>Kuis</strong><span class="how-flow-sub">Uji ingatan, ulangi yang lupa</span></span>
+          </li>
+        </ol>
+        <p class="board-note">rapi, tanpa unggah</p>
+      </aside>
+    </section>
+
+    <section class="how-section" aria-labelledby="steps-title">
+      <div class="how-sec-head">
+        <h2 id="steps-title">Alur belajar di Recall</h2>
+      </div>
+      <ol class="how-steps">
+        <li class="panel how-step">
+          <span class="how-step-num" aria-hidden="true">1</span>
+          <div>
+            <h3>Berkas <span class="badge mint">Mulai di sini</span></h3>
+            <p>Seret berkas ke area unggah atau klik <strong>Pilih berkas</strong>. Format campur boleh dalam satu set; setiap berkas dibaca terpisah di perangkat dan dibatasi 25 MB per berkas.</p>
+            <p class="how-where"><strong>Di layar:</strong> daftar Berkas kamu menampilkan status Siap, jumlah butir per berkas, dan pesan bila ada berkas yang gagal dibaca.</p>
+          </div>
+        </li>
+        <li class="panel how-step">
+          <span class="how-step-num" aria-hidden="true">2</span>
+          <div>
+            <h3>Petakan</h3>
+            <p>Untuk spreadsheet, Recall menebak baris judul dan arti tiap kolom — nomor, materi, deskripsi, level, bentuk. Ganti lembar, geser baris judul, atau ubah dropdown kolom bila tebakannya kurang pas.</p>
+            <p class="how-where"><strong>Di layar:</strong> pratinjau tabel dengan baris contoh, tab lembar, dan pilihan Baris judul. Untuk DOCX, PPTX, dan PDF, pilih blok teks yang ingin dijadikan butir.</p>
+          </div>
+        </li>
+        <li class="panel how-step">
+          <span class="how-step-num" aria-hidden="true">3</span>
+          <div>
+            <h3>Belajar</h3>
+            <p>Butir dikelompokkan per materi. Centang yang sudah paham, cari topik tertentu, atau saring berdasarkan level, bentuk, dan sumber berkas. Progres tersimpan otomatis di perangkat ini.</p>
+            <p class="how-where"><strong>Di layar:</strong> panel progres, bilah saring, kelompok materi, dan tombol ekspor Markdown, JSON, atau cetak.</p>
+          </div>
+        </li>
+        <li class="panel how-step">
+          <span class="how-step-num" aria-hidden="true">4</span>
+          <div>
+            <h3>Kuis</h3>
+            <p>Kuis menampilkan satu butir tanpa membuka jawabannya. Klik <strong>Tampilkan jawaban</strong> untuk membaca deskripsi, lalu pilih <strong>Sudah paham</strong> atau <strong>Ulangi nanti</strong>. Butir yang diulang kembali ke antrean sampai semuanya selesai.</p>
+            <p class="how-where"><strong>Di layar:</strong> kartu kuis dengan sisa butir, hitungan ulangan, dan ringkasan di akhir sesi.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="how-section" aria-labelledby="after-title">
+      <div class="how-sec-head">
+        <h2 id="after-title">Simpan, ekspor, atau cetak</h2>
+      </div>
+      <div class="how-grid">
+        <div class="panel how-card">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Ekspor &amp; cetak</h3>
+          <p>Unduh checklist Markdown untuk ditempel di catatan, atau JSON berisi seluruh set materi beserta status tiap butir. Lembar cetak khusus merapikan checklist ke kertas tanpa ikut mencetak antarmuka.</p>
+        </div>
+        <div class="panel how-card">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg>Tersimpan di perangkat</h3>
+          <p>Setiap set disimpan di <code>localStorage</code> berdasarkan hash nama dan ukuran berkas, jadi memuat ulang halaman atau menutup tab tidak menghapus progres. Jika penyimpanan diblokir atau penuh, Recall tetap berjalan dan menampilkan peringatan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section" aria-labelledby="good-title">
+      <div class="how-sec-head">
+        <h2 id="good-title">Batas dan privasi</h2>
+      </div>
+      <div class="panel how-card">
+        <ul class="how-list">
+          <li><strong>Format:</strong> .xlsx, .xls, .docx, .pptx, dan .pdf, maksimal 25 MB per berkas.</li>
+          <li><strong>PDF hasil pindai</strong> (gambar tanpa lapisan teks) belum didukung di v0.1 dan akan diberi penjelasan.</li>
+          <li><strong>Berkas rusak atau terkunci</strong> gagal satu per satu; berkas lain dalam set tetap diproses.</li>
+          <li><strong>Tanpa server:</strong> semua ekstraksi, penyimpanan, dan ekspor terjadi di peramban — tanpa unggah, akun, pelacakan, OCR, atau AI.</li>
+          <li><strong>Open source:</strong> kode Recall tersedia di <a href="https://github.com/f-wafa/recall" target="_blank" rel="noopener noreferrer">github.com/f-wafa/recall<span class="sr-only"> (membuka tab baru)</span></a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel how-end" aria-labelledby="end-title">
+      <div>
+        <h2 id="end-title">Siap mencoba?</h2>
+        <p>Buka Recall, masukkan berkasmu, dan lihat sendiri bagaimana tumpukan materi berubah menjadi satu checklist.</p>
+      </div>
+      <a class="btn btn-secondary" href="../">Buka Recall<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </section>
+  </div>
+</main>
+
+<footer class="closing">
+  <div class="wrap closing-inner">
+    <div class="closing-main">
+      <img src="../assets/logo.svg" width="38" height="38" alt="" aria-hidden="true">
+      <p><strong>Belajar lebih tenang. Berkasmu tetap di perangkatmu.</strong>Recall tidak mengunggah, menyimpan di server, atau mengirim materi ke mana pun. Dibuat untuk persiapan ujian yang lebih jernih.</p>
+    </div>
+    <div class="closing-links">
+      <a class="text-link" href="../">Buka Recall</a>
+      <a class="text-link" href="https://github.com/f-wafa/recall" target="_blank" rel="noopener noreferrer">Kami open-source di GitHub<span class="sr-only"> (membuka tab baru)</span></a>
+      <a class="text-link" href="#top">Kembali ke atas<svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('themeBtn');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (!btn) return;
+    function sync() {
+      var dark = document.documentElement.dataset.theme === 'dark';
+      btn.setAttribute('aria-label', dark ? 'Aktifkan tema terang' : 'Aktifkan tema gelap');
+      btn.setAttribute('aria-pressed', String(dark));
+      if (meta) meta.setAttribute('content', dark ? '#1b1714' : '#fefdfc');
+    }
+    btn.addEventListener('click', function () {
+      var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('recall:theme', next); } catch (error) { /* theme still applies for this page */ }
+      sync();
+    });
+    sync();
+  })();
+</script>
+</body>
+</html>
